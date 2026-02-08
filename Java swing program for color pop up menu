@@ -1,0 +1,47 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+class ColorPopup extends JFrame implements ActionListener, MouseListener {
+  JPopupMenu popup;
+  JMenuItem red, green, blue;
+  ColorPopup() {
+    popup = new JPopupMenu();
+    red = new JMenuItem("Red");
+    green = new JMenuItem("Green");
+    blue = new JMenuItem("Blue");
+    popup.add(red);
+    popup.add(green);
+    popup.add(blue);
+    red.addActionListener(this);
+    green.addActionListener(this);
+    blue.addActionListener(this);
+    addMouseListener(this);
+    setSize(400,400);
+    setVisible(true);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+  }
+  public void actionPerformed(ActionEvent e) {
+    if (e.getSource() == red) {
+      getContentPane().setBackground(Color.RED);
+    } else if (e.getSource()==green) {
+      getContentPane().setBackground(Color.GREEN);
+    }
+    else if (e.getSource()==blue) {
+      getContentPane().setBackground(Color.BLUE);
+    }
+  }
+  public void mousePressed(MouseEvent e) {
+    if(e.isPopupTrigger())
+      popup.show(e.getComponent(),e.getX(),e.getY());
+  }
+  public void mouseReleased(MouseEvent e) {
+    if (e.isPopupTrigger())
+      popup.show(e.getComponent(),e.getX(),e.getY());
+  }
+  public void mouseClicked(MouseEvent e){}
+  public void mouseEntered(MouseEvent e) {}
+  public void mouseExited(MouseEvent e) {}
+  public static void main(String[] args) {
+    new ColorPopup();
+  }
+}
